@@ -49,11 +49,6 @@ pub fn set_language(lang: Language) {
     *CURRENT_LANG.lock().unwrap() = lang;
 }
 
-/// 取得當前語言
-pub fn current_language() -> Language {
-    *CURRENT_LANG.lock().unwrap()
-}
-
 /// 錯誤訊息的翻譯表：錯誤變種名稱 → 語言 → 訊息樣板。
 /// 樣板使用 `{0}` 作為單一參數佔位符（與原本的 `Display` 實作相容）。
 static TRANSLATIONS: Lazy<HashMap<&'static str, HashMap<Language, &'static str>>> =
